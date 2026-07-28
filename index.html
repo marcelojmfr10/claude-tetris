@@ -8,7 +8,15 @@
 </head>
 <body>
   <div class="wrapper">
-    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar modo claro/oscuro" title="Alternar modo claro/oscuro">🌙</button>
+    <div class="top-controls">
+      <select id="skin-select" class="skin-select" aria-label="Seleccionar skin" title="Seleccionar skin">
+        <option value="retro">Retro</option>
+        <option value="neon">Neon</option>
+        <option value="pastel">Pastel</option>
+        <option value="pixel">Pixel art</option>
+      </select>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Alternar modo claro/oscuro" title="Alternar modo claro/oscuro">🌙</button>
+    </div>
     <h1 class="game-title">TETRIS</h1>
     <div class="game-container">
       <canvas id="board" width="300" height="600"></canvas>

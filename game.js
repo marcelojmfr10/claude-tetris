@@ -30,6 +30,23 @@ const PIECES = [
 
 const LINE_SCORES = [0, 100, 300, 500, 800];
 
+const NEON_COLORS = [
+  null,
+  '#00fff9', '#faff00', '#ff00f7', '#00ff6a', '#ff003c', '#0080ff', '#ff8c00', '#c0c0c0',
+];
+
+const PASTEL_COLORS = [
+  null,
+  '#a8e6e6', '#fff3b0', '#d9b8e6', '#b8e6c1', '#f4b8b8', '#b8d4f0', '#f4d4a8', '#d6d6d6',
+];
+
+const SKINS = {
+  retro: { colors: COLORS, className: 'skin-retro' },
+  neon: { colors: NEON_COLORS, className: 'skin-neon' },
+  pastel: { colors: PASTEL_COLORS, className: 'skin-pastel' },
+  pixel: { colors: COLORS, className: 'skin-pixel' },
+};
+
 const canvas = document.getElementById('board');
 const ctx = canvas.getContext('2d');
 const nextCanvas = document.getElementById('next-canvas');
@@ -62,17 +79,20 @@ const startBestComboEl = document.getElementById('start-best-combo');
 const startMaxLinesEl = document.getElementById('start-max-lines');
 const gameoverBestComboEl = document.getElementById('gameover-best-combo');
 const gameoverMaxLinesEl = document.getElementById('gameover-max-lines');
+const skinSelect = document.getElementById('skin-select');
 
 const THEME_KEY = 'tetris-theme';
 const RECORDS_KEY = 'tetris-records';
 const STATS_KEY = 'tetris-stats';
 const MAX_RECORDS = 5;
+const SKIN_KEY = 'tetris-skin';
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 let gridColor = '#22222e';
 let startLevel = 1;
 let combo, sessionMaxCombo;
 let started = false;
+let currentSkin = 'retro';
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -194,14 +214,69 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
+  const color = SKINS[currentSkin].colors[colorIndex];
   context.globalAlpha = alpha ?? 1;
+  switch (currentSkin) {
+    case 'neon': drawBlockNeon(context, x, y, color, size); break;
+    case 'pastel': drawBlockPastel(context, x, y, color, size); break;
+    case 'pixel': drawBlockPixel(context, x, y, color, size); break;
+    default: drawBlockRetro(context, x, y, color, size);
+  }
+  context.globalAlpha = 1;
+}
+
+function drawBlockRetro(context, x, y, color, size) {
   context.fillStyle = color;
   context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
   // highlight
   context.fillStyle = 'rgba(255,255,255,0.12)';
   context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
-  context.globalAlpha = 1;
+}
+
+function drawBlockNeon(context, x, y, color, size) {
+  const px = x * size + 1, py = y * size + 1, s = size - 2;
+  context.save();
+  context.shadowColor = color;
+  context.shadowBlur = size * 0.5;
+  context.fillStyle = color;
+  context.fillRect(px, py, s, s);
+  context.restore();
+  context.strokeStyle = 'rgba(255,255,255,0.5)';
+  context.lineWidth = 1;
+  context.strokeRect(px + 0.5, py + 0.5, s - 1, s - 1);
+}
+
+function drawBlockPastel(context, x, y, color, size) {
+  const px = x * size + 1, py = y * size + 1, s = size - 2;
+  const r = Math.min(6, s / 3);
+  context.fillStyle = color;
+  context.beginPath();
+  if (context.roundRect) {
+    context.roundRect(px, py, s, s, r);
+  } else {
+    context.rect(px, py, s, s);
+  }
+  context.fill();
+  context.fillStyle = 'rgba(255,255,255,0.3)';
+  context.fillRect(px + 2, py + 2, s - 4, Math.max(2, s * 0.25));
+}
+
+function drawBlockPixel(context, x, y, color, size) {
+  const px = x * size + 1, py = y * size + 1, s = size - 2;
+  context.fillStyle = color;
+  context.fillRect(px, py, s, s);
+  const step = Math.max(2, Math.floor(s / 6));
+  context.fillStyle = 'rgba(0,0,0,0.15)';
+  for (let iy = 0; iy < s; iy += step * 2)
+    for (let ix = 0; ix < s; ix += step * 2)
+      context.fillRect(px + ix, py + iy, step, step);
+  context.fillStyle = 'rgba(255,255,255,0.18)';
+  for (let iy = step; iy < s; iy += step * 2)
+    for (let ix = step; ix < s; ix += step * 2)
+      context.fillRect(px + ix, py + iy, step, step);
+  context.strokeStyle = 'rgba(0,0,0,0.4)';
+  context.lineWidth = 1;
+  context.strokeRect(px + 0.5, py + 0.5, s - 1, s - 1);
 }
 
 function isNutHole(grid, r, c) {
@@ -459,7 +534,30 @@ themeToggleBtn.addEventListener('click', () => {
   applyTheme(next);
 });
 
+function applySkin(skin) {
+  if (!SKINS[skin]) skin = 'retro';
+  Object.values(SKINS).forEach(s => document.body.classList.remove(s.className));
+  document.body.classList.add(SKINS[skin].className);
+  currentSkin = skin;
+  skinSelect.value = skin;
+  if (board) {
+    draw();
+    drawNext();
+  }
+}
+
+function initSkin() {
+  const saved = localStorage.getItem(SKIN_KEY) || 'retro';
+  applySkin(saved);
+}
+
+skinSelect.addEventListener('change', () => {
+  localStorage.setItem(SKIN_KEY, skinSelect.value);
+  applySkin(skinSelect.value);
+});
+
 initTheme();
+initSkin();
 
 document.addEventListener('keydown', e => {
   if (!started) return;
