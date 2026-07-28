@@ -45,10 +45,39 @@
       </aside>
     </div>
 
+    <div id="start-overlay" class="overlay">
+      <div class="overlay-box">
+        <p class="overlay-title">TETRIS</p>
+        <div class="records-panel">
+          <span class="label">RÉCORDS</span>
+          <div class="records-stats">
+            <span>Mejor combo: <strong id="start-best-combo">0</strong></span>
+            <span>Líneas máx: <strong id="start-max-lines">0</strong></span>
+          </div>
+          <div id="start-records"></div>
+        </div>
+        <button id="play-btn">Jugar</button>
+        <button id="reset-records-btn" class="reset-btn">Reiniciar récords</button>
+      </div>
+    </div>
+
     <div id="overlay" class="overlay hidden">
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="new-record-form" class="hidden">
+          <label for="player-name">¡Nuevo récord! Ingresa tu nombre:</label>
+          <input type="text" id="player-name" maxlength="10" placeholder="Jugador" />
+          <button id="save-record-btn">Guardar</button>
+        </div>
+        <div class="records-panel">
+          <span class="label">RÉCORDS</span>
+          <div class="records-stats">
+            <span>Mejor combo: <strong id="gameover-best-combo">0</strong></span>
+            <span>Líneas máx: <strong id="gameover-max-lines">0</strong></span>
+          </div>
+          <div id="gameover-records"></div>
+        </div>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
