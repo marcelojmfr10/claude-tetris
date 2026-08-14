@@ -197,11 +197,16 @@ kbd {
   align-items: center;
 }
 
-#overlay-title {
+#overlay-title,
+#start-title {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 4px;
   color: var(--overlay-title-color);
+}
+
+#start-title {
+  color: var(--title-color);
 }
 
 #overlay-score {
@@ -226,4 +231,121 @@ kbd {
 
 #restart-btn:hover {
   background: var(--restart-hover);
+}
+
+/* ---- Récords / Leaderboard ---- */
+.leaderboard-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 220px;
+}
+
+.leaderboard {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.leaderboard li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.leaderboard li.empty {
+  justify-content: center;
+  color: var(--controls-color);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.leaderboard li .rank {
+  color: var(--label-color);
+  width: 14px;
+}
+
+.leaderboard li .name {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard li .score {
+  color: var(--value-color);
+  font-weight: 700;
+}
+
+.leaderboard li.highlight {
+  background: rgba(122, 162, 247, 0.18);
+  outline: 1px solid var(--value-color);
+}
+
+.stats-line {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--controls-color);
+  text-align: center;
+}
+
+.score-entry {
+  display: flex;
+  gap: 8px;
+}
+
+.score-entry.hidden {
+  display: none;
+}
+
+#name-input {
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  font-size: 14px;
+  width: 140px;
+}
+
+#save-score-btn {
+  background: var(--restart-bg);
+  color: var(--restart-color);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#save-score-btn:hover {
+  background: var(--restart-hover);
+}
+
+.reset-scores {
+  margin-top: 4px;
+  background: transparent;
+  color: var(--controls-color);
+  border: 1px solid var(--toggle-border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.reset-scores:hover {
+  color: var(--overlay-title-color);
+  border-color: var(--overlay-title-color);
+}
+
+.leaderboard-block.hidden {
+  display: none;
 }
