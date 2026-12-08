@@ -184,3 +184,36 @@ Algunos parámetros fáciles de tunear en `game.js`:
 ## Licencia
 
 Proyecto de uso libre con fines educativos y de práctica.
+
+<!-- docs:arquitectura -->
+
+---
+
+# Arquitectura del proyecto
+
+## Stack
+
+- HTML
+- CSS
+- JavaScript (sin dependencias)
+
+## Arquitectura
+
+- Un solo script: constantes, estado del tablero, bucle de caída y render sobre canvas.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `index.html` | Tableros `#board` y `#next-canvas` |
+| `style.css` | Estilos |
+| `game.js` | Lógica completa |
+| `.github/workflows/` | Workflows de Claude (review, triage) |
+
+## Puesta en marcha
+
+- Servidor local (o abrir `index.html`): `npx serve .` o `python3 -m http.server 8000`
+
+## Notas
+
+- Si cambias `COLS`, `ROWS` o `BLOCK`, actualizar `width`/`height` en `index.html`: `#board` = `COLS×BLOCK` × `ROWS×BLOCK`; `#next-canvas` es independiente (120×120).
